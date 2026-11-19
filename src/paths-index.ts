@@ -11,6 +11,7 @@ import p_branch_no_color_no_column_remotes from "./paths/branch-no-color-no-colu
 import p_branch_no_color_no_column from "./paths/branch-no-color-no-column"
 import p_branch_set_upstream from "./paths/branch-set-upstream"
 import p_branch_show_current from "./paths/branch-show-current"
+import p_cat_file_exists_gitmodules from "./paths/cat-file-exists-gitmodules"
 import p_check_ignore_v_z_stdin from "./paths/check-ignore-v-z-stdin"
 import p_check_ignore_z_stdin from "./paths/check-ignore-z-stdin"
 import p_check_ignore from "./paths/check-ignore"
@@ -189,6 +190,7 @@ export const paths: Path[] = [
 	p_branch_no_color_no_column,
 	p_branch_set_upstream,
 	p_branch_show_current,
+	p_cat_file_exists_gitmodules,
 	p_check_ignore_v_z_stdin,
 	p_check_ignore_z_stdin,
 	p_check_ignore,
