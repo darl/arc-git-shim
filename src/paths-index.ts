@@ -115,6 +115,7 @@ import p_rev_parse_abbrev_ref_symbolic_full_name from "./paths/rev-parse-abbrev-
 import p_rev_parse_abbrev_ref from "./paths/rev-parse-abbrev-ref"
 import p_rev_parse_absolute_git_common_dir from "./paths/rev-parse-absolute-git-common-dir"
 import p_rev_parse_absolute_git_path_head from "./paths/rev-parse-absolute-git-path-head"
+import p_rev_parse_absolute_index_common_dir_toplevel from "./paths/rev-parse-absolute-index-common-dir-toplevel"
 import p_rev_parse_git_common_dir from "./paths/rev-parse-git-common-dir"
 import p_rev_parse_git_dir_git_common_dir_superproject from "./paths/rev-parse-git-dir-git-common-dir-superproject"
 import p_rev_parse_git_dir_git_paths_symbolic_full_name from "./paths/rev-parse-git-dir-git-paths-symbolic-full-name"
@@ -291,6 +292,7 @@ export const paths: Path[] = [
 	p_rev_parse_abbrev_ref,
 	p_rev_parse_absolute_git_common_dir,
 	p_rev_parse_absolute_git_path_head,
+	p_rev_parse_absolute_index_common_dir_toplevel,
 	p_rev_parse_git_common_dir,
 	p_rev_parse_git_dir_git_common_dir_superproject,
 	p_rev_parse_git_dir_git_paths_symbolic_full_name,
