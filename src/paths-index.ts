@@ -36,6 +36,7 @@ import p_config_system_get_all from "./paths/config-system-get-all"
 import p_config_unset_all from "./paths/config-unset-all"
 import p_config_worktree_includes_null_list from "./paths/config-worktree-includes-null-list"
 import p_config from "./paths/config"
+import p_count_objects_verbose from "./paths/count-objects-verbose"
 import p_diff_cached_name_only_diff_filter from "./paths/diff-cached-name-only-diff-filter"
 import p_diff_cached_name_only from "./paths/diff-cached-name-only"
 import p_diff_cached_name_status from "./paths/diff-cached-name-status"
@@ -215,6 +216,7 @@ export const paths: Path[] = [
 	p_config_unset_all,
 	p_config_worktree_includes_null_list,
 	p_config,
+	p_count_objects_verbose,
 	p_diff_cached_name_only_diff_filter,
 	p_diff_cached_name_only,
 	p_diff_cached_name_status,
