@@ -50,7 +50,11 @@ export default definePath({
 		if (r.code !== 0 && r.stderr.trim() === `error: can't fetch ref '${branch}'`) {
 			// T3 distinguishes a missing branch from transport failures by Git's diagnostic.
 			const probe = await ctx.arc(["rev-parse", `arcadia/${branch}`])
-			if (probe.code !== 0 && probe.stderr.split(/\r?\n/).includes("no such remote branch"))
+			const missingRefMessages = [
+				"no such remote branch",
+				`Error: ambiguous argument 'arcadia/${branch}': unknown revision or path not in the working tree.`,
+			]
+			if (probe.code !== 0 && probe.stderr.split(/\r?\n/).some((line) => missingRefMessages.includes(line)))
 				return fail(128, `fatal: couldn't find remote ref refs/heads/${branch}\n`)
 		}
 		if (r.code !== 0 || destination === undefined) return r
@@ -63,6 +67,81 @@ export default definePath({
 	},
 
 	fixtures: [
+		{
+			"name": "missing remote ref with current Arc diagnostic",
+			"argv": [
+				"fetch",
+				"--quiet",
+				"--no-tags",
+				"--",
+				"arcadia",
+				"+refs/heads/example-missing:refs/remotes/arcadia/example-missing"
+			],
+			"arcReplies": {
+				"fetch example-missing": {
+					"code": 1,
+					"stderr": "error: can't fetch ref 'example-missing'\n"
+				},
+				"rev-parse arcadia/example-missing": {
+					"code": 1,
+					"stderr": "Error: ambiguous argument 'arcadia/example-missing': unknown revision or path not in the working tree.\n"
+				}
+			},
+			"want": {
+				"code": 128,
+				"stderr": "fatal: couldn't find remote ref refs/heads/example-missing\n"
+			}
+		},
+		{
+			"name": "fetch failure with a resolvable remote ref is preserved",
+			"argv": [
+				"fetch",
+				"--quiet",
+				"--no-tags",
+				"--",
+				"arcadia",
+				"+refs/heads/example-missing:refs/remotes/arcadia/example-missing"
+			],
+			"arcReplies": {
+				"fetch example-missing": {
+					"code": 1,
+					"stderr": "error: can't fetch ref 'example-missing'\n"
+				},
+				"rev-parse arcadia/example-missing": {
+					"stdout": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"
+				}
+			},
+			"want": {
+				"code": 1,
+				"stderr": "error: can't fetch ref 'example-missing'\n"
+			}
+		},
+		{
+			"name": "ambiguous error for another ref is not treated as missing",
+			"argv": [
+				"fetch",
+				"--quiet",
+				"--no-tags",
+				"--",
+				"arcadia",
+				"+refs/heads/example-missing:refs/remotes/arcadia/example-missing"
+			],
+			"arcReplies": {
+				"fetch example-missing": {
+					"code": 1,
+					"stderr": "error: can't fetch ref 'example-missing'\n"
+				},
+				"rev-parse arcadia/example-missing": {
+					"code": 1,
+					"stderr": "Error: ambiguous argument 'arcadia/another': unknown revision or path not in the working tree.\n"
+				}
+			},
+			"want": {
+				"code": 1,
+				"stderr": "error: can't fetch ref 'example-missing'\n"
+			}
+		},
+
 		{
 			"name": "missing remote ref uses Git diagnostic",
 			"argv": [
