@@ -91,6 +91,7 @@ import p_log_oneline_3 from "./paths/log-oneline-3"
 import p_log_oneline_40_directory from "./paths/log-oneline-40-directory"
 import p_log_oneline_40 from "./paths/log-oneline-40"
 import p_log_plain from "./paths/log-plain"
+import p_log_z_commit_subject_date from "./paths/log-z-commit-subject-date"
 import p_ls_files_error_unmatch from "./paths/ls-files-error-unmatch"
 import p_ls_files_others_dashdash from "./paths/ls-files-others-dashdash"
 import p_ls_files_others_exclude_standard from "./paths/ls-files-others-exclude-standard"
@@ -271,6 +272,7 @@ export const paths: Path[] = [
 	p_log_oneline_40_directory,
 	p_log_oneline_40,
 	p_log_plain,
+	p_log_z_commit_subject_date,
 	p_ls_files_error_unmatch,
 	p_ls_files_others_dashdash,
 	p_ls_files_others_exclude_standard,
