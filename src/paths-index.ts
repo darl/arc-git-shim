@@ -118,6 +118,7 @@ import p_rev_list_count from "./paths/rev-list-count"
 import p_rev_parse_abbrev_ref_symbolic_full_name_refs_dashdash from "./paths/rev-parse-abbrev-ref-symbolic-full-name-refs-dashdash"
 import p_rev_parse_abbrev_ref_symbolic_full_name from "./paths/rev-parse-abbrev-ref-symbolic-full-name"
 import p_rev_parse_abbrev_ref from "./paths/rev-parse-abbrev-ref"
+import p_rev_parse_absolute_dirs_toplevel_shallow_grafts from "./paths/rev-parse-absolute-dirs-toplevel-shallow-grafts"
 import p_rev_parse_absolute_git_common_dir from "./paths/rev-parse-absolute-git-common-dir"
 import p_rev_parse_absolute_git_path_head from "./paths/rev-parse-absolute-git-path-head"
 import p_rev_parse_absolute_index_common_dir_toplevel from "./paths/rev-parse-absolute-index-common-dir-toplevel"
@@ -300,6 +301,7 @@ export const paths: Path[] = [
 	p_rev_parse_abbrev_ref_symbolic_full_name_refs_dashdash,
 	p_rev_parse_abbrev_ref_symbolic_full_name,
 	p_rev_parse_abbrev_ref,
+	p_rev_parse_absolute_dirs_toplevel_shallow_grafts,
 	p_rev_parse_absolute_git_common_dir,
 	p_rev_parse_absolute_git_path_head,
 	p_rev_parse_absolute_index_common_dir_toplevel,
