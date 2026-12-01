@@ -77,6 +77,7 @@ import p_for_each_ref_heads_strip_two from "./paths/for-each-ref-heads-strip-two
 import p_for_each_ref_multi_pattern from "./paths/for-each-ref-multi-pattern"
 import p_for_each_ref_private_prefix from "./paths/for-each-ref-private-prefix"
 import p_for_each_ref_remotes from "./paths/for-each-ref-remotes"
+import p_for_each_ref_separated_symref from "./paths/for-each-ref-separated-symref"
 import p_for_each_ref_sort_objectname from "./paths/for-each-ref-sort-objectname"
 import p_for_each_ref_sorted from "./paths/for-each-ref-sorted"
 import p_for_each_ref_upstream_remotename from "./paths/for-each-ref-upstream-remotename"
@@ -260,6 +261,7 @@ export const paths: Path[] = [
 	p_for_each_ref_multi_pattern,
 	p_for_each_ref_private_prefix,
 	p_for_each_ref_remotes,
+	p_for_each_ref_separated_symref,
 	p_for_each_ref_sort_objectname,
 	p_for_each_ref_sorted,
 	p_for_each_ref_upstream_remotename,
