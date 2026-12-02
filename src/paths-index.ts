@@ -135,6 +135,7 @@ import p_rev_parse_is_bare_repository from "./paths/rev-parse-is-bare-repository
 import p_rev_parse_is_inside_work_tree from "./paths/rev-parse-is-inside-work-tree"
 import p_rev_parse_rev from "./paths/rev-parse-rev"
 import p_rev_parse_short from "./paths/rev-parse-short"
+import p_rev_parse_show_prefix from "./paths/rev-parse-show-prefix"
 import p_rev_parse_show_toplevel from "./paths/rev-parse-show-toplevel"
 import p_rev_parse_symbolic_verify from "./paths/rev-parse-symbolic-verify"
 import p_rev_parse_toplevel_common_dir from "./paths/rev-parse-toplevel-common-dir"
@@ -319,6 +320,7 @@ export const paths: Path[] = [
 	p_rev_parse_is_inside_work_tree,
 	p_rev_parse_rev,
 	p_rev_parse_short,
+	p_rev_parse_show_prefix,
 	p_rev_parse_show_toplevel,
 	p_rev_parse_symbolic_verify,
 	p_rev_parse_toplevel_common_dir,
