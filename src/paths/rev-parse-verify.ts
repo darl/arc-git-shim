@@ -1,6 +1,7 @@
 // orca probes ref existence: rev-parse --verify [--quiet] <ref>[^{commit}]
 // Exit 1 (quiet: silent) = ref missing — that exit code is DATA for orca.
 // arc rev-parse has no --verify; a plain resolve + exit-code mapping matches.
+import { dirname, relative } from "node:path"
 import { arcRev, isPrivateRef, definePath, fail, ok } from "../core"
 
 export default definePath({
@@ -15,12 +16,32 @@ export default definePath({
 			const sha = ctx.refs.get(ref)
 			return sha ? ok(sha + "\n") : quiet ? fail(1, "") : fail(128, "fatal: Needed a single revision\n")
 		}
+		// Git's HEAD:./ names the cwd's tree, not a branch named "HEAD:./".
+		// T3 uses this to distinguish a tracked monorepo package from an untracked folder.
+		const prefix = relative(ctx.arcRoot, ctx.cwd)
+		if (ref === "HEAD:./" && prefix && prefix !== ".." && !prefix.startsWith("../")) {
+			const tree = await ctx.arc(["ls-tree", "--json", "-d", "HEAD", dirname(prefix)], { cwd: ctx.arcRoot })
+			if (tree.code !== 0) return quiet ? fail(1, "") : fail(128, tree.stderr)
+			let entries: unknown
+			try { entries = JSON.parse(tree.stdout) } catch { return fail(128, "fatal: Invalid Arc tree response\n") }
+			if (!Array.isArray(entries)) return fail(128, "fatal: Invalid Arc tree response\n")
+			const entry = entries.find((item) => item && item.name === prefix && item.type === "tree")
+			return entry && typeof entry.hash === "string" && /^[0-9a-f]{40}$/.test(entry.hash)
+				? ok(entry.hash + "\n")
+				: quiet ? fail(1, "") : fail(128, "fatal: Needed a single revision\n")
+		}
 		const r = await ctx.arc(["rev-parse", arcRev(args.pos.ref!)])
 		if (r.code !== 0) return quiet ? fail(1, "") : fail(128, "fatal: Needed a single revision\n")
 		return ok(r.stdout.endsWith("\n") ? r.stdout : r.stdout + "\n")
 	},
 
 	fixtures: [
+		{"name": "tracked project directory", "cwd": "/arcadia/dir/project", "argv": ["rev-parse", "--verify", "--quiet", "HEAD:./"], "arcReplies": {"ls-tree --json -d HEAD dir": {"stdout": "[{\"name\": \"dir/project\", \"hash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"type\": \"tree\", \"mode\": \"040000\"}]"}}, "want": {"code": 0, "stdout": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}},
+		{"name": "untracked project directory", "cwd": "/arcadia/dir/project", "argv": ["rev-parse", "--verify", "--quiet", "HEAD:./"], "arcReplies": {"ls-tree --json -d HEAD dir": {"stdout": "[]"}}, "want": {"code": 1, "stdout": "", "stderr": ""}},
+		{"name": "untracked directory loud", "cwd": "/arcadia/dir/project", "argv": ["rev-parse", "--verify", "HEAD:./"], "arcReplies": {"ls-tree --json -d HEAD dir": {"stdout": "[]"}}, "want": {"code": 128, "stdout": "", "stderr": "fatal: Needed a single revision\n"}},
+		{"name": "tracked directory with spaces", "cwd": "/arcadia/dir/my project", "argv": ["rev-parse", "--verify", "--quiet", "HEAD:./"], "arcReplies": {"ls-tree --json -d HEAD dir": {"stdout": "[{\"name\": \"dir/my project\", \"hash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"type\": \"tree\", \"mode\": \"040000\"}]"}}, "want": {"code": 0, "stdout": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n", "stderr": ""}},
+		{"name": "directory replaced a tracked file", "cwd": "/arcadia/dir/project", "argv": ["rev-parse", "--verify", "--quiet", "HEAD:./"], "arcReplies": {"ls-tree --json -d HEAD dir": {"stdout": "[{\"name\": \"dir/project\", \"hash\": \"cccccccccccccccccccccccccccccccccccccccc\", \"type\": \"blob\", \"mode\": \"100644\"}]"}}, "want": {"code": 1, "stdout": "", "stderr": ""}},
+
 		{
 			"name": "T3 base revision with end-of-options",
 			"argv": [
